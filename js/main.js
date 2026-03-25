@@ -1,10 +1,31 @@
-const dayContainer = document.getElementById("dayContainer");
+/* -------------------------------------------------------------------------------- */
+// Generar grid de estudiantes //
+const TOTAL_BOXES = 86; // total del grid
+const completedBoxes = document.querySelectorAll('.student-box.completed').length;
+const wall = document.querySelector('.students-wall');
+
+// Genera solo los que faltan (83 - 3 = 80 celdas locked)
+for (let i = completedBoxes; i < TOTAL_BOXES; i++) {
+    const locked = document.createElement('div');
+    locked.className = 'student-box locked';
+    locked.setAttribute('aria-hidden', 'true');
+    wall.appendChild(locked);
+}
+
+/* -------------------------------------------------------------------------------- */
+
+
+
+
+
+
+// const dayContainer = document.getElementById("dayContainer");
 
 // ====== INIT ======
 initModal();
 
 // ====== FUNCTIONS ======
-function initModal() {}
+// function initModal() {}
 
 const modalElements = {
   name: document.getElementById("modalName"),
@@ -40,7 +61,7 @@ const supabaseKey = "sb_publishable_q4ZzxW6LmO6OMguAsI1UNw_bA3Qk370";
 const client = createClient(supabaseUrl, supabaseKey);
 
 // Referencias del DOM
-const form = document.querySelector("form");
+// const form = document.querySelector("form");
 const challengeSelect = document.getElementById("challenge_id");
 const taskSelect = document.getElementById("task_id");
 
